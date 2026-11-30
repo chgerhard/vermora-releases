@@ -37,7 +37,7 @@ jobs:
       id-token: write
     environment:
       name: github-pages
-      url: ${{ steps.deploy.outputs.page_url }}
+      url: ${{ steps.deploy.outputs.page_url || steps.deploy2.outputs.page_url }}
     env:
       ANGABE_NAME: ${{ secrets.ANGABE_NAME }}
       ANGABE_STRASSE: ${{ secrets.ANGABE_STRASSE }}
@@ -89,7 +89,22 @@ jobs:
           path: ${{ runner.temp }}/seite
           # Punkt-Dateien (.well-known/security.txt, .nojekyll) gehoeren zur Seite.
           include-hidden-files: true
+      # deploy-pages sucht das Artefakt nur einmal; direkt nach dem Upload ist es oft noch nicht
+      # gelistet (actions/deploy-pages#451). Darum warten und den Deploy einmal wiederholen. Nur der
+      # Deploy, nie der Upload: zwei Artefakte gleichen Namens liessen die Suche scheitern.
+      # Entfaellt, sobald actions/deploy-pages#455 veroeffentlicht ist.
+      - name: Auf das Artefakt warten
+        if: ${{ github.event_name != 'workflow_dispatch' || !inputs.trocken }}
+        run: sleep 60
       - name: Deploy
         id: deploy
         if: ${{ github.event_name != 'workflow_dispatch' || !inputs.trocken }}
+        continue-on-error: true
+        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1
+      - name: Vor der Wiederholung warten
+        if: ${{ steps.deploy.outcome == 'failure' }}
+        run: sleep 90
+      - name: Deploy (Wiederholung)
+        id: deploy2
+        if: ${{ steps.deploy.outcome == 'failure' }}
         uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1
