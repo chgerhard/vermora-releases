@@ -7,6 +7,9 @@ Optionen und Krypto an einer Stelle, mit Verlauf über Jahre und mit einer Herle
 Zahl. Sie läuft auf Ihrer eigenen Hardware: auf dem Rechner, auf einem NAS oder auf einem
 gemieteten Server. Vermora ist und bleibt kostenlos.
 
+Ausführliche Informationen, Bilder und die Installationsanleitung stehen auf
+[vermora.de](https://vermora.de/).
+
 Dieses Repository enthält nur die veröffentlichten Fassungen und das signierte
 Release-Manifest, keinen Programmcode.
 
@@ -52,6 +55,18 @@ Vorabpauschale, Teilfreistellung, Fremdwährung zum Tageskurs und Quellensteuer.
 sich rückwärts bis zur einzelnen Buchung verfolgen, jeder steuerliche Parameter trägt seinen
 Gesetzesbezug und lässt sich in der Anwendung selbst pflegen.
 
+**Import und Schnittstellen**
+- **[Umzug aus Portfolio Performance](https://vermora.de/portfolio-performance-umzug/):**
+  XML-Datei einlesen, mit Wertpapieren, Konten, Buchungen und Kursen.
+- **Interactive Brokers:** Flex-Datei oder nächtlicher Abruf über die Flex-Schnittstelle, auch für
+  Depots über CapTrader, LYNX, Estably und andere Vermittler.
+- **Dateien:** CSV von DKB, comdirect, ING, Trade Republic, Scalable Capital und Degiro;
+  PDF-Auszüge von comdirect und DKB.
+
+Mehr dazu: [Auslandsbroker und Anlage KAP](https://vermora.de/auslandsbroker-steuer-anlage-kap/).
+
+**Betrieb:** mit Docker auf Windows, Linux oder einem Synology-NAS.
+
 ![Wertentwicklung des Vermögens als Linie über mehrere Jahre](bilder/02-performance.webp)
 
 ![Verteilung des Vermögens nach Anlageklassen](bilder/03-anlageklassen.webp)
@@ -94,7 +109,8 @@ Das beschreibt die Bauweise. Eine Zusicherung ist es nicht.
 
 Die aktuelle Fassung liegt im Bereich „Releases“ dieses Repositorys, für Windows und Linux auf einem
 Prozessor mit x86-64-Architektur. Kein Konto, keine Anmeldung, keine Freischaltung. Eine
-Anleitung Schritt für Schritt liegt dem Starterpaket bei.
+Anleitung Schritt für Schritt liegt dem Starterpaket bei und steht auf
+[vermora.de/anleitung](https://vermora.de/anleitung/00-ueberblick/).
 
 ## Fragen und Fehler
 
