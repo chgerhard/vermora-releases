@@ -1,0 +1,392 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self'; media-src 'self'; font-src 'self'; style-src 'self' 'unsafe-inline'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<title>Sie kennen jede Zahl einzeln — und das Ganze nicht. – Vermora</title>
+<link rel="canonical" href="https://vermora.de/warum/">
+<meta name="description" content="Angefangen hat es bei mir mit Tabellenkalkulation.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Vermora">
+<meta property="og:locale" content="de_DE">
+<meta property="og:image" content="https://vermora.de/assets/bildstrecke/01-gesamtwert.webp">
+<meta property="og:image:width" content="1440">
+<meta property="og:image:height" content="900">
+<meta property="og:image:alt" content="Vermora: Gesamtwert eines Beispielvermögens im Zeitverlauf (erfundene Beispieldaten)">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="og:title" content="Sie kennen jede Zahl einzeln — und das Ganze nicht. – Vermora">
+<meta property="og:description" content="Angefangen hat es bei mir mit Tabellenkalkulation.">
+<meta property="og:url" content="https://vermora.de/warum/">
+<link rel="stylesheet" href="../assets/tokens.css">
+<link rel="stylesheet" href="../assets/fonts.css">
+<link rel="stylesheet" href="../assets/site.css">
+<script src="../assets/szene.js"></script>
+<script src="../assets/kopf.js" defer></script>
+<!--
+  Issue #1581: Kapitel der Startseite als eigene Seite, Wortlaut unveraendert uebernommen.
+-->
+</head>
+<body>
+<!-- Schemata der Seite (Issue #1349): Teile einmal definiert, breite und schmale Fassung binden sie per <use> ein. -->
+<svg hidden width="0" height="0" aria-hidden="true">
+  <defs>
+    <!-- Schema 1 (Issue #1349): Teile einmal definiert, breite und schmale Fassung binden sie per <use> ein.
+         Auf Ursprung 0/0 normiert, die Beschriftung steht je Fassung selbst. -->
+    <g id="sz1-tabelle"><g transform="translate(-20 -30)">
+      <rect class="s-karte" x="20" y="30" width="176" height="100" rx="4"/>
+      <rect class="s-kopf" x="20" y="30" width="176" height="18" rx="4"/>
+      <path class="s-linie" d="M78 48V130M137 48V130M20 74H196M20 100H196"/>
+    </g></g>
+    <g id="sz1-auszuege"><g transform="translate(-250 -22)">
+      <rect class="s-karte" x="264" y="34" width="116" height="90" rx="4"/>
+      <rect class="s-karte" x="257" y="28" width="116" height="90" rx="4"/>
+      <rect class="s-karte" x="250" y="22" width="116" height="90" rx="4"/>
+      <path class="s-linie" d="M262 44H354M262 58H354M262 72H330M262 86H354M262 100H310"/>
+    </g></g>
+    <g id="sz1-online"><g transform="translate(-440 -30)">
+      <rect class="s-karte" x="440" y="30" width="200" height="100" rx="4"/>
+      <rect class="s-kopf" x="440" y="30" width="200" height="20" rx="4"/>
+      <circle class="s-punkt" cx="452" cy="40" r="3"/>
+      <circle class="s-punkt" cx="463" cy="40" r="3"/>
+      <circle class="s-punkt" cx="474" cy="40" r="3"/>
+      <rect class="s-feld" x="488" y="35" width="140" height="10" rx="5"/>
+      <path class="s-linie" d="M452 68H540M452 84H628M452 100H584M452 116H520"/>
+    </g></g>
+    <g id="sz1-programm"><g transform="translate(-20 -196)">
+      <rect class="s-karte" x="20" y="196" width="180" height="84" rx="4"/>
+      <rect class="s-kopf" x="20" y="196" width="180" height="16" rx="4"/>
+      <rect class="s-balken" x="36" y="248" width="18" height="20"/>
+      <rect class="s-balken" x="64" y="234" width="18" height="34"/>
+      <rect class="s-balken" x="92" y="242" width="18" height="26"/>
+      <rect class="s-balken" x="120" y="226" width="18" height="42"/>
+      <rect class="s-balken" x="148" y="238" width="18" height="30"/>
+    </g></g>
+    <g id="sz1-depot"><g transform="translate(-460 -196)">
+      <rect class="s-karte" x="460" y="196" width="180" height="84" rx="4"/>
+      <path class="s-linie" d="M476 218H624M476 236H624M476 254H584"/>
+      <circle class="s-punkt" cx="470" cy="218" r="3"/>
+      <circle class="s-punkt" cx="470" cy="236" r="3"/>
+      <circle class="s-punkt" cx="470" cy="254" r="3"/>
+    </g></g>
+    <g id="sz1-ganze"><rect class="s-leer" x="0" y="0" width="180" height="60" rx="6"/></g>
+  </defs>
+</svg>
+<a class="sprung" href="#inhalt">Zum Inhalt springen</a>
+
+<header class="kopf">
+  <div class="bahn kopf-innen">
+    <a class="marke-block" href="/" aria-label="Vermora – zur Startseite">
+      <span class="zeichen"><svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"
+     aria-hidden="true" focusable="false">
+  <path d="M12 3C7 3 3.6 6.6 4 11c.3 3.4 3 6 6.4 6"
+        stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+  <path d="M12 6.4c3.2 0 5.8 2.4 6 5.5.2 2.9-1.9 5.4-4.7 5.9"
+        stroke="currentColor" stroke-width="1.6" stroke-linecap="round" opacity=".72"/>
+  <path d="M12 9.6c1.5 0 2.7 1.1 2.8 2.5.1 1.5-1 2.7-2.4 2.9"
+        stroke="currentColor" stroke-width="1.6" stroke-linecap="round" opacity=".46"/>
+  <circle cx="12" cy="12" r="1.3" fill="currentColor"/>
+</svg></span>
+      <span class="marke">Vermora</span>
+    </a>
+    <nav aria-label="Hauptbereiche">
+      <details class="kopf-menue">
+        <summary>Menü</summary>
+        <ul>
+          <li><a href="/warum/">Warum</a></li>
+          <li><a href="/umfang/">Was drin ist</a></li>
+          <li><a href="/steuer/#selbst-erklaeren">Selbst erklären</a></li>
+          <li><a href="/steuer/#herkunft">Nachvollziehbarkeit</a></li>
+          <li><a href="/grenzen/">Grenzen</a></li>
+          <li><a href="/wo/">Wo es läuft</a></li>
+          <li><a href="/portfolio-performance-umzug/">Umzug aus Portfolio Performance</a></li>
+          <li><a href="/auslandsbroker-steuer-anlage-kap/">Auslandsbroker und Anlage KAP</a></li>
+          <li><a href="/hilfe/">Kontakt</a></li>
+        </ul>
+      </details>
+      <a href="/#start" class="kopf-download">Download</a>
+    </nav>
+  </div>
+</header>
+
+<main id="inhalt" tabindex="-1" class="unterseite">
+
+  <section id="warum" class="kap-problem">
+    <div class="bahn">
+      <p class="dachzeile">Warum es das gibt</p>
+      <h1>Sie kennen jede Zahl einzeln — und das Ganze nicht.</h1>
+
+      <p class="fliess">
+        Angefangen hat es bei mir mit Tabellenkalkulation. Ich wollte wissen, was da ist und wie es sich
+        entwickelt, und habe mir die Übersicht selbst gebaut: Auswertungen in Tabellen, daneben
+        ein Haushaltsbuch, später die Fortschreibung von Darlehen mit Zins und Tilgung. Jede
+        Tabelle war für sich übersichtlich. Zusammen ergaben sie kein Bild.
+      </p>
+
+      <p class="fliess">
+        Dann kam ein Depot in Fremdwährung bei einer Bank ohne deutschen Steuerabzug dazu. Jeden
+        Kauf, jeden Verkauf und jede Dividende habe ich selbst aufbereitet, zum Umrechnungskurs
+        des jeweiligen Tages, Jahr für Jahr. Für die Übersicht über die Wertpapiere habe ich
+        fremde Programme genutzt; was außerhalb des Depots lag, kannten sie nicht. Am Ende wollte
+        ich auch Erbschaften durchrechnen können, mit denselben Zahlen und nicht mit einer
+        weiteren Tabelle.
+      </p>
+
+      <figure class="abbildung">
+        <div class="szene szene-aufbau" tabindex="0" role="group" aria-label="Schema, seitlich scrollbar">
+          <svg class="szene-breit" viewBox="0 0 680 320" role="img" aria-labelledby="szene1-titel szene1-text">
+            <title id="szene1-titel">Fünf getrennte Quellen, dazwischen eine leere Mitte</title>
+            <desc id="szene1-text">Schematische Darstellung: eine Tabelle, ein Stapel Kontoauszüge, ein Onlinezugang, ein externes Programm und ein zweites Depot liegen nebeneinander. Von jedem führt eine gestrichelte Linie zur Mitte, die leer bleibt.</desc>
+
+            <g class="s-schritt" style="--i:0">
+              <use href="#sz1-tabelle" x="20" y="30"/>
+              <text class="s-text" x="20" y="150">Tabelle</text>
+            </g>
+
+            <g class="s-schritt" style="--i:1">
+              <use href="#sz1-auszuege" x="250" y="22"/>
+              <text class="s-text" x="250" y="142">Kontoauszüge</text>
+            </g>
+
+            <g class="s-schritt" style="--i:2">
+              <use href="#sz1-online" x="440" y="30"/>
+              <text class="s-text" x="440" y="150">Onlinezugang</text>
+            </g>
+
+            <g class="s-schritt" style="--i:3">
+              <use href="#sz1-programm" x="20" y="196"/>
+              <text class="s-text" x="20" y="300">Externes Programm</text>
+            </g>
+
+            <g class="s-schritt" style="--i:4">
+              <use href="#sz1-depot" x="460" y="196"/>
+              <text class="s-text" x="460" y="300">Zweites Depot</text>
+            </g>
+
+            <!-- die Mitte, die fehlt -->
+            <g class="s-schritt" style="--i:5">
+              <path class="s-linie s-gestrichelt" d="M196 112L242 152M340 150V162M436 116L400 152M204 234L246 222M456 234L434 222"/>
+            </g>
+
+            <g class="s-schritt" style="--i:6">
+              <use href="#sz1-ganze" x="250" y="162"/>
+              <text class="s-frage" x="340" y="198" text-anchor="middle">Das Ganze?</text>
+            </g>
+          </svg>
+          <svg class="szene-schmal" viewBox="0 0 360 410" role="img" aria-labelledby="szene1s-titel szene1s-text">
+            <title id="szene1s-titel">Fünf getrennte Quellen, dazwischen eine leere Mitte</title>
+            <desc id="szene1s-text">Schematische Darstellung: eine Tabelle, ein Stapel Kontoauszüge, ein Onlinezugang, ein externes Programm und ein zweites Depot liegen in drei Reihen zu je zwei Feldern. Von jeder Quelle führt eine gestrichelte Linie zur Mitte, die leer bleibt.</desc>
+
+            <g class="s-schritt" style="--i:0">
+              <use href="#sz1-tabelle" transform="translate(10 10)"/>
+              <text class="s-text" x="10" y="130">Tabelle</text>
+            </g>
+
+            <g class="s-schritt" style="--i:1">
+              <use href="#sz1-auszuege" transform="translate(222 10)"/>
+              <text class="s-text" x="222" y="130">Kontoauszüge</text>
+            </g>
+
+            <g class="s-schritt" style="--i:2">
+              <use href="#sz1-online" transform="translate(10 170) scale(0.85)"/>
+              <text class="s-text" x="10" y="275">Onlinezugang</text>
+            </g>
+
+            <g class="s-schritt" style="--i:3">
+              <use href="#sz1-programm" transform="translate(200 170) scale(0.85)"/>
+              <text class="s-text" x="200" y="275">Externes Programm</text>
+            </g>
+
+            <g class="s-schritt" style="--i:4">
+              <use href="#sz1-depot" transform="translate(10 310) scale(0.85)"/>
+              <text class="s-text" x="10" y="401">Zweites Depot</text>
+            </g>
+
+            <!-- die Mitte, die fehlt -->
+            <g class="s-schritt" style="--i:5">
+              <path class="s-linie s-gestrichelt" d="M98 140V152H283V140M190 152V334H200M180 212H190M200 205H190M163 345H190"/>
+            </g>
+
+            <g class="s-schritt" style="--i:6">
+              <use href="#sz1-ganze" transform="translate(200 310) scale(0.8)"/>
+              <text class="s-frage" x="272" y="342" text-anchor="middle">Das Ganze?</text>
+            </g>
+          </svg>
+        </div>
+        <figcaption>
+          Fünf Quellen, fünf Stichtage, fünf Darstellungen — und keine Stelle, an der
+          zusammenläuft, was zusammengehört. Schematische Darstellung, keine Ansicht der
+          Anwendung.
+        </figcaption>
+      </figure>
+
+      <p class="fliess">
+        Jede dieser Quellen ist für sich genommen richtig. Nur beantwortet keine von ihnen die
+        Fragen, die man tatsächlich hat: Was ist das Vermögen insgesamt wert, heute, nicht
+        zum letzten Jahresabschluss? Wie viel davon hängt an einem einzigen Wert? Was ist im
+        vergangenen Jahr tatsächlich hereingekommen, über alle Konten und Depots hinweg? Und
+        was würde davon übrig bleiben, wenn es einmal an die nächste Generation geht?
+      </p>
+
+      <p class="fliess">
+        Am deutlichsten wird die Lücke beim Depot ohne deutschen Steuerabzug. Eine
+        inländische Bank führt still mit, was am Jahresende in die Steuerunterlagen gehört.
+        Ein Broker ohne diesen Einbehalt tut das nicht. Dort bleibt die Aufstellung bei
+        Ihnen: jede Bewegung, jeder Umrechnungskurs, jedes Jahr. Wer das einmal von Hand
+        gemacht hat, weiß, wie lange eine Tabelle dafür trägt.
+      </p>
+
+      <figure class="abbildung">
+        <div class="szene szene-aufbau" tabindex="0" role="group" aria-label="Schema, seitlich scrollbar">
+          <svg viewBox="0 0 680 320" role="img" aria-labelledby="szene2-titel szene2-text">
+            <title id="szene2-titel">Dieselben Quellen laufen an einer Stelle zusammen</title>
+            <desc id="szene2-text">Schematische Darstellung: fünf Quellen oben führen über eine gemeinsame Linie in eine einzige Fläche darunter, die Bestand, Verlauf und Herleitung zeigt.</desc>
+
+            <!-- die fünf Quellen -->
+            <g class="s-schritt" style="--i:0">
+              <rect class="s-karte" x="16" y="16" width="112" height="40" rx="4"/>
+              <path class="s-linie" d="M30 32H114M30 44H92"/>
+            </g>
+
+            <g class="s-schritt" style="--i:1">
+              <rect class="s-karte" x="152" y="16" width="112" height="40" rx="4"/>
+              <path class="s-linie" d="M166 32H250M166 44H228"/>
+            </g>
+
+            <g class="s-schritt" style="--i:2">
+              <rect class="s-karte" x="288" y="16" width="112" height="40" rx="4"/>
+              <path class="s-linie" d="M302 32H386M302 44H364"/>
+            </g>
+
+            <g class="s-schritt" style="--i:3">
+              <rect class="s-karte" x="424" y="16" width="112" height="40" rx="4"/>
+              <path class="s-linie" d="M438 32H522M438 44H500"/>
+            </g>
+
+            <g class="s-schritt" style="--i:4">
+              <rect class="s-karte" x="560" y="16" width="112" height="40" rx="4"/>
+              <path class="s-linie" d="M574 32H658M574 44H636"/>
+            </g>
+
+            <!-- sie laufen zusammen -->
+            <g class="s-schritt" style="--i:5">
+              <path class="s-fluss" d="M72 56V86M208 56V86M344 56V86M480 56V86M616 56V86M72 86H616M344 86V112"/>
+              <path class="s-pfeil" d="M336 110L344 120L352 110Z"/>
+            </g>
+
+            <!-- ein Stand -->
+            <g class="s-schritt" style="--i:6">
+              <rect class="s-karte" x="60" y="124" width="560" height="168" rx="4"/>
+              <rect class="s-kopf" x="60" y="124" width="560" height="22" rx="4"/>
+              <text class="s-text-stark" x="76" y="140">Ein Stand</text>
+            </g>
+
+            <g class="s-schritt" style="--i:7">
+              <path class="s-achse" d="M92 258H588"/>
+              <path class="s-kurve" d="M92 236L174 244L256 214L338 224L420 190L502 198L588 168"/>
+              <circle class="s-marke" cx="588" cy="168" r="4"/>
+            </g>
+
+            <g class="s-schritt" style="--i:8">
+              <text class="s-text-klein" x="92" y="280">Bestand</text>
+              <text class="s-text-klein" x="282" y="280">Verlauf über Jahre</text>
+              <text class="s-text-klein" x="452" y="280">Herleitung je Buchung</text>
+            </g>
+          </svg>
+        </div>
+        <figcaption>
+          Dieselben Quellen, einmal erfasst: ein Stand, eine Zeitreihe — und zu jeder Zahl
+          der Weg zurück zur einzelnen Buchung. Schematische Darstellung, keine Ansicht der
+          Anwendung.
+        </figcaption>
+      </figure>
+
+      <p class="fliess">
+        Genau diese eine Stelle fehlte mir. Vermora ist mein Versuch, sie zu bauen: für den
+        eigenen Haushalt, auf eigener Hardware, mit offengelegtem Rechenweg.
+      </p>
+
+      <p class="merksatz">Es fehlt nicht an Zahlen. Es fehlt der Zusammenhang.</p>
+
+      <h2 class="zwischen">Woher der Name kommt</h2>
+      <p class="fliess">
+        Vermora ist ein Kunstwort aus <strong>Verm</strong>ögen und <strong>Aura</strong>. Unter
+        mehreren Namen, die zur Wahl standen, war es mir der liebste: Das Wort „Vermögen“ bleibt
+        erkennbar, und die weiche Endung nimmt einem eher trockenen Thema etwas von seiner
+        Schwere. Der Satz „Ein Vermögen. Ein Wahrheitsort.“ sagt, worum es geht: eine Stelle, an
+        der alles zusammenläuft und jede Zahl zeigt, woher sie kommt.
+      </p>
+
+      <h2 class="zwischen">Wie es entstanden ist</h2>
+      <p class="fliess">
+        Vermora ist das Projekt einer Privatperson. Ich entwickle es in meiner freien Zeit, mit
+        Hilfe von Claude Code, einem KI-Werkzeug zum Programmieren. Die KI ist dabei Werkzeug,
+        nicht Teil des Programms: Vermora selbst ruft keine KI auf. Eine Anbindung gibt es nur,
+        wenn Sie sie selbst einrichten.
+      </p>
+      <p class="fliess">
+        Drei Dinge hatten von Anfang an Vorrang: Sicherheit, Datenschutz und Barrierefreiheit.
+        Was das konkret heißt:
+      </p>
+      <ul class="grenzliste">
+        <li><strong>Ihre Daten bleiben auf Ihrer Hardware.</strong> Es gibt kein Konto bei mir
+        und keinen Server von mir, über den etwas läuft.</li>
+        <li><strong>Keine Telemetrie.</strong> Die Anwendung schickt mir weder Nutzungsdaten noch
+        Fehlerberichte. Nach außen spricht sie nur mit den Kursquellen, die Sie nutzen, und mit
+        der Stelle, an der neue Fassungen stehen.</li>
+        <li><strong>Signierte Updates.</strong> Jede neue Fassung ist signiert; die Anwendung
+        prüft die Signatur, bevor sie eine Fassung anbietet.</li>
+        <li><strong>Verschlüsselung.</strong> Zugangsschlüssel, etwa für die Broker-Schnittstelle,
+        liegen verschlüsselt; Sicherungen lassen sich verschlüsselt ablegen.</li>
+        <li><strong>Geprüfte Abhängigkeiten.</strong> Die verwendeten Fremdbibliotheken werden
+        regelmäßig auf bekannte Sicherheitslücken geprüft.</li>
+        <li><strong>Orientiert an WCAG 2.2 AA.</strong> Bedienung per Tastatur, sichtbarer Fokus,
+        nachgemessene Kontraste im hellen und im dunklen Modus.</li>
+      </ul>
+      <p class="fliess">Das beschreibt die Bauweise. Eine Zusicherung ist es nicht.</p>
+    </div>
+  </section>
+
+</main>
+
+<footer class="fuss">
+  <div class="bahn">
+    <p class="marke-block">
+      <span class="zeichen"><svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"
+     aria-hidden="true" focusable="false">
+  <path d="M12 3C7 3 3.6 6.6 4 11c.3 3.4 3 6 6.4 6"
+        stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+  <path d="M12 6.4c3.2 0 5.8 2.4 6 5.5.2 2.9-1.9 5.4-4.7 5.9"
+        stroke="currentColor" stroke-width="1.6" stroke-linecap="round" opacity=".72"/>
+  <path d="M12 9.6c1.5 0 2.7 1.1 2.8 2.5.1 1.5-1 2.7-2.4 2.9"
+        stroke="currentColor" stroke-width="1.6" stroke-linecap="round" opacity=".46"/>
+  <circle cx="12" cy="12" r="1.3" fill="currentColor"/>
+</svg></span>
+      <span class="marke">Vermora</span>
+    </p>
+    <p class="fuss-leitbild">Ein Vermögen. Ein Wahrheitsort. Auf Ihrer eigenen Infrastruktur.</p>
+
+    <nav class="fuss-nav" aria-label="Themen">
+      <ul>
+        <li><a href="/anleitung/00-ueberblick/">Installationsanleitung</a></li>
+        <li><a href="https://github.com/chgerhard/vermora-releases" target="_blank" rel="noopener noreferrer">Vermora auf GitHub<span class="sr-hinweis"> (öffnet in neuem Fenster)</span></a></li>
+      </ul>
+    </nav>
+
+    <nav class="fuss-nav" aria-label="Rechtliches">
+      <ul>
+        <li><a href="/recht/impressum.html">Impressum</a></li>
+        <li><a href="/recht/datenschutz.html">Datenschutz</a></li>
+        <li><a href="/recht/nutzungsbedingungen.html">Nutzungsbedingungen</a></li>
+      </ul>
+    </nav>
+
+    <p class="hinweis">
+      Keine Anlageberatung, keine Anlagevermittlung, keine Finanzportfolioverwaltung, keine Hilfeleistung in Steuersachen, keine Rechtsdienstleistung. Die Steuer setzt allein das Finanzamt fest.
+    </p>
+  </div>
+</footer>
+</body>
+</html>

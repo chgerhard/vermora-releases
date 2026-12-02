@@ -1,0 +1,248 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self'; media-src 'self'; font-src 'self'; style-src 'self' 'unsafe-inline'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<title>Auslandsbroker: Daten für Anlage KAP – Vermora</title>
+<link rel="canonical" href="https://vermora.de/auslandsbroker-steuer-anlage-kap/">
+<meta name="description" content="Depot ohne deutschen Steuerabzug: Wie Vermora FIFO, Fremdwährung, Vorabpauschale, Teilfreistellung und Quellensteuer für Anlage KAP und KAP-INV aufbereitet.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Vermora">
+<meta property="og:locale" content="de_DE">
+<meta property="og:image" content="https://vermora.de/assets/bildstrecke/01-gesamtwert.webp">
+<meta property="og:image:width" content="1440">
+<meta property="og:image:height" content="900">
+<meta property="og:image:alt" content="Vermora: Gesamtwert eines Beispielvermögens im Zeitverlauf (erfundene Beispieldaten)">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="og:title" content="Auslandsbroker: Daten für Anlage KAP – Vermora">
+<meta property="og:description" content="FIFO, Fremdwährung, Vorabpauschale, Teilfreistellung und Quellensteuer, bis zur einzelnen Buchung nachvollziehbar.">
+<meta property="og:url" content="https://vermora.de/auslandsbroker-steuer-anlage-kap/">
+<link rel="stylesheet" href="../assets/tokens.css">
+<link rel="stylesheet" href="../assets/fonts.css">
+<link rel="stylesheet" href="../assets/site.css">
+<!--
+  Issue #1555. Quelle der Aussagen: docs/pruefdoku/docs/module/ (kap-kapinv, realized-gains-fifo,
+  fx-paragraph23-20, vorabpauschale, quellensteuer-dba) und Hilfe "Daten importieren" im
+  Produkt-Repo. Keine Werte und Saetze auf dieser Seite, sie stehen in der Anwendung.
+  Namen von Brokern nur im Abschnitt "Wie die Daten hereinkommen".
+-->
+<script src="../assets/kopf.js" defer></script>
+</head>
+<body>
+<a class="sprung" href="#inhalt">Zum Inhalt springen</a>
+
+<header class="kopf">
+  <div class="bahn kopf-innen">
+    <a class="marke-block" href="/" aria-label="Vermora – zur Startseite">
+      <span class="zeichen"><svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"
+     aria-hidden="true" focusable="false">
+  <path d="M12 3C7 3 3.6 6.6 4 11c.3 3.4 3 6 6.4 6"
+        stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+  <path d="M12 6.4c3.2 0 5.8 2.4 6 5.5.2 2.9-1.9 5.4-4.7 5.9"
+        stroke="currentColor" stroke-width="1.6" stroke-linecap="round" opacity=".72"/>
+  <path d="M12 9.6c1.5 0 2.7 1.1 2.8 2.5.1 1.5-1 2.7-2.4 2.9"
+        stroke="currentColor" stroke-width="1.6" stroke-linecap="round" opacity=".46"/>
+  <circle cx="12" cy="12" r="1.3" fill="currentColor"/>
+</svg></span>
+      <span class="marke">Vermora</span>
+    </a>
+    <nav aria-label="Hauptbereiche">
+      <details class="kopf-menue">
+        <summary>Menü</summary>
+        <ul>
+          <li><a href="/warum/">Warum</a></li>
+          <li><a href="/umfang/">Was drin ist</a></li>
+          <li><a href="/steuer/#selbst-erklaeren">Selbst erklären</a></li>
+          <li><a href="/steuer/#herkunft">Nachvollziehbarkeit</a></li>
+          <li><a href="/grenzen/">Grenzen</a></li>
+          <li><a href="/wo/">Wo es läuft</a></li>
+          <li><a href="/portfolio-performance-umzug/">Umzug aus Portfolio Performance</a></li>
+          <li><a href="/auslandsbroker-steuer-anlage-kap/">Auslandsbroker und Anlage KAP</a></li>
+          <li><a href="/hilfe/">Kontakt</a></li>
+        </ul>
+      </details>
+      <a href="/#start" class="kopf-download">Download</a>
+    </nav>
+  </div>
+</header>
+
+<main id="inhalt" tabindex="-1">
+
+  <section class="hero">
+    <div class="bahn">
+      <p class="dachzeile">Steuerliche Aufbereitung</p>
+      <h1>Auslandsbroker und Anlage KAP</h1>
+      <p class="lead">
+        Behält Ihr Broker keine deutsche Kapitalertragsteuer ein, erklären Sie die Erträge selbst
+        (§&nbsp;32d Abs.&nbsp;3 EStG). Vermora bereitet die Werte dafür aus Ihren Buchungen auf
+        und zeigt zu jeder Zahl, woraus sie besteht.
+      </p>
+    </div>
+  </section>
+
+  <section class="kap-leistung">
+    <div class="bahn">
+      <h2>Was aus den Buchungen hergeleitet wird</h2>
+
+      <h3 class="zwischen">Veräußerungsgewinne nach FIFO</h3>
+      <p class="fliess">
+        Für Wertpapiere im Depot gilt das zuerst Angeschaffte als zuerst veräußert
+        (§&nbsp;20 Abs.&nbsp;4 Satz&nbsp;7 EStG), und zwar je Depot. Vermora führt deshalb jeden
+        Kauf als eigenen Kaufposten mit Datum, Stückzahl und Anschaffungskosten. Ein Verkauf
+        arbeitet diese Posten vom ältesten an ab; welche Stücke wann entnommen wurden, bleibt
+        gespeichert.
+      </p>
+
+      <h3 class="zwischen">Fremdwährung</h3>
+      <p class="fliess">
+        Anschaffung und Veräußerung werden jeweils zum Kurs ihres Tages in Euro umgerechnet, nicht
+        mit einem Jahresmittelkurs. Beim Import über die Flex-Schnittstelle legen Sie fest, ob der
+        Umrechnungskurs des Brokers oder der Referenzkurs der Europäischen Zentralbank gilt. Für
+        Guthaben in fremder Währung führt Vermora eine eigene Bestandsreihe, denn auch ein
+        Wertpapierkauf in Dollar ist nach der umgesetzten Auffassung ein Abgang aus dem
+        Dollarbestand. Ergebnisse daraus gehören nach der umgesetzten Verwaltungsauffassung bei
+        unverzinsten Guthaben in die Anlage&nbsp;SO (§&nbsp;23 EStG), bei verzinsten in die
+        Anlage&nbsp;KAP (§&nbsp;20 EStG); Vermora weist beides getrennt aus.
+      </p>
+
+      <h3 class="zwischen">Vorabpauschale und Teilfreistellung</h3>
+      <p class="fliess">
+        Die Vorabpauschale (§&nbsp;18 InvStG) prüft Vermora für jede Fondsposition, auch für
+        ausschüttende Fonds; das Ergebnis kann null sein. Im Erwerbsjahr wird sie anteilig nach
+        Monaten angesetzt. Die Teilfreistellung (§&nbsp;20 InvStG) richtet sich nach der Fondsart.
+        Beim Verkauf mindern die angesetzten Vorabpauschalen den Gewinn
+        (§&nbsp;19 Abs.&nbsp;1 InvStG).
+      </p>
+
+      <h3 class="zwischen">Ausländische Quellensteuer</h3>
+      <p class="fliess">
+        Je Ertrag weist Vermora getrennt aus, welcher Teil der ausländischen Steuer nach dem
+        jeweiligen Abkommen anrechenbar ist und welcher Teil im Quellenstaat zurückzufordern
+        wäre. Einen Erstattungsantrag stellt die Anwendung nicht.
+      </p>
+
+      <h3 class="zwischen">Verlustverrechnung</h3>
+      <p class="fliess">
+        Verluste aus Aktien werden nur mit Gewinnen aus Aktien verrechnet
+        (§&nbsp;20 Abs.&nbsp;6 EStG). Die Töpfe laufen getrennt und werden über die Jahre
+        fortgeschrieben.
+      </p>
+
+      <h3 class="zwischen">Zuordnung zu den Vordruckzeilen</h3>
+      <p class="fliess">
+        Die Ergebnisse stehen je Steuerjahr bei den Zeilen der Anlage&nbsp;KAP und der
+        Anlage&nbsp;KAP-INV. Erträge mit und ohne deutschen Steuerabzug bleiben getrennt. Beide
+        Vordrucke gehören nebeneinander: Die Anlage&nbsp;KAP-INV nimmt nur Investmenterträge auf.
+      </p>
+
+      <figure class="abbildung">
+        <img class="seitenbild" src="../assets/bildstrecke/07-herleitung-dividenden.webp"
+             srcset="../assets/bildstrecke/07-herleitung-dividenden-720.webp 720w, ../assets/bildstrecke/07-herleitung-dividenden.webp 1440w"
+             sizes="(min-width: 62rem) 59rem, calc(100vw - 2.5rem)"
+             width="1440" height="900" alt="Dialog Herleitung Dividenden mit Rechtsgrundlage, Einzelposten und Gegenprobe" loading="lazy" decoding="async">
+        <figcaption>Die Herleitung einer Dividendensumme in der Anlage KAP mit Einzelposten,
+        Rechtsgrundlage und Gegenprobe (erfundene Beispieldaten).</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="kap-vertrauen">
+    <div class="bahn">
+      <h2>Wie die Daten hereinkommen</h2>
+      <div class="karten gleich drei">
+        <article class="karte">
+          <h3>Interactive Brokers</h3>
+          <p>Flex-Abfrage als Datei oder nächtlicher Abruf über die Flex-Schnittstelle: Käufe,
+          Verkäufe, Dividenden mit Quellensteuer, Zinsen, Optionen. Voreingestellt ist die
+          Vorschau vor dem Buchen.</p>
+        </article>
+        <article class="karte">
+          <h3>Deutsche Vermittler</h3>
+          <p>CapTrader, LYNX, Estably, AGORA direct, WH SelfInvest und FXFlat führen das Depot im
+          Hintergrund bei Interactive Brokers. Die Schnittstelle ist dieselbe.</p>
+        </article>
+        <article class="karte">
+          <h3>CSV-Dateien</h3>
+          <p>Fertige Leseregeln unter anderem für Degiro, Trade Republic und Scalable Capital. Für
+          andere Häuser ordnen Sie die Spalten einmal von Hand zu.</p>
+        </article>
+      </div>
+      <p class="fussnote">
+        Kapitalmaßnahmen wie Splits oder Abspaltungen werden aus der Flex-Datei erkannt und
+        gemeldet. Verbucht werden sie erst, wenn Sie die Meldung bestätigen. Die genannten Namen
+        gehören ihren Inhabern; Vermora steht in keiner Verbindung zu ihnen.
+      </p>
+
+      <h2 class="zwischen">Was Vermora hier nicht tut</h2>
+      <ul class="grenzliste">
+        <li><strong>Es übermittelt nichts an die Finanzverwaltung.</strong> Die Erklärung geben
+        Sie ab.</li>
+        <li><strong>Es legt keine Werte fest, die Sie nicht sehen.</strong> Basiszins,
+        Teilfreistellung und Quellensteuersätze stehen mit Gesetzesbezug in der Anwendung und
+        lassen sich dort pflegen. Ob sie für Ihren Fall zutreffen, prüfen Sie.</li>
+        <li><strong>Es richtet sich nach deutschem Steuerrecht</strong> und nach Privatpersonen,
+        die in Deutschland unbeschränkt steuerpflichtig sind.</li>
+      </ul>
+      <p class="hinweis">
+        Keine Anlageberatung, keine Anlagevermittlung, keine Finanzportfolioverwaltung, keine Hilfeleistung in Steuersachen, keine Rechtsdienstleistung. Die Steuer setzt allein das Finanzamt fest.
+      </p>
+    </div>
+  </section>
+
+  <section class="kap-start">
+    <div class="bahn">
+      <h2>Auf der eigenen Hardware</h2>
+      <p class="fliess">
+        Buchungen, Kurse und Steuerwerte liegen auf Ihrem Rechner, Ihrem NAS oder Ihrem gemieteten
+        Server. Es gibt kein Konto bei mir und keine Cloud, die Sie nicht selbst betreiben.
+      </p>
+      <p class="hero-wege">
+        <a class="knopf" href="../#start">Zum Download</a>
+      </p>
+    </div>
+  </section>
+
+</main>
+
+<footer class="fuss">
+  <div class="bahn">
+    <p class="marke-block">
+      <span class="zeichen"><svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"
+     aria-hidden="true" focusable="false">
+  <path d="M12 3C7 3 3.6 6.6 4 11c.3 3.4 3 6 6.4 6"
+        stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+  <path d="M12 6.4c3.2 0 5.8 2.4 6 5.5.2 2.9-1.9 5.4-4.7 5.9"
+        stroke="currentColor" stroke-width="1.6" stroke-linecap="round" opacity=".72"/>
+  <path d="M12 9.6c1.5 0 2.7 1.1 2.8 2.5.1 1.5-1 2.7-2.4 2.9"
+        stroke="currentColor" stroke-width="1.6" stroke-linecap="round" opacity=".46"/>
+  <circle cx="12" cy="12" r="1.3" fill="currentColor"/>
+</svg></span>
+      <span class="marke">Vermora</span>
+    </p>
+    <p class="fuss-leitbild">Ein Vermögen. Ein Wahrheitsort. Auf Ihrer eigenen Infrastruktur.</p>
+
+    <nav class="fuss-nav" aria-label="Themen">
+      <ul>
+        <li><a href="/anleitung/00-ueberblick/">Installationsanleitung</a></li>
+        <li><a href="https://github.com/chgerhard/vermora-releases" target="_blank" rel="noopener noreferrer">Vermora auf GitHub<span class="sr-hinweis"> (öffnet in neuem Fenster)</span></a></li>
+      </ul>
+    </nav>
+
+    <nav class="fuss-nav" aria-label="Rechtliches">
+      <ul>
+        <li><a href="/recht/impressum.html">Impressum</a></li>
+        <li><a href="/recht/datenschutz.html">Datenschutz</a></li>
+        <li><a href="/recht/nutzungsbedingungen.html">Nutzungsbedingungen</a></li>
+      </ul>
+    </nav>
+
+    <p class="hinweis">
+      Keine Anlageberatung, keine Anlagevermittlung, keine Finanzportfolioverwaltung, keine Hilfeleistung in Steuersachen, keine Rechtsdienstleistung. Die Steuer setzt allein das Finanzamt fest.
+    </p>
+  </div>
+</footer>
+</body>
+</html>
