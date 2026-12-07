@@ -1,0 +1,215 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self'; media-src 'self'; font-src 'self'; style-src 'self' 'unsafe-inline'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<title>Umzug aus Portfolio Performance per XML – Vermora</title>
+<link rel="canonical" href="https://vermora.de/portfolio-performance-umzug/">
+<meta name="description" content="XML-Datei aus Portfolio Performance in Vermora einlesen: was übernommen wird, was nicht, und wie der Import mit Vorschau abläuft. Auf eigener Hardware, kostenlos.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Vermora">
+<meta property="og:locale" content="de_DE">
+<meta property="og:image" content="https://vermora.de/assets/bildstrecke/01-gesamtwert.webp">
+<meta property="og:image:width" content="1440">
+<meta property="og:image:height" content="900">
+<meta property="og:image:alt" content="Vermora: Gesamtwert eines Beispielvermögens im Zeitverlauf (erfundene Beispieldaten)">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="og:title" content="Umzug aus Portfolio Performance per XML – Vermora">
+<meta property="og:description" content="Was der XML-Import übernimmt, was nicht, und wie er mit Vorschau abläuft.">
+<meta property="og:url" content="https://vermora.de/portfolio-performance-umzug/">
+<link rel="stylesheet" href="../assets/tokens.css">
+<link rel="stylesheet" href="../assets/fonts.css">
+<link rel="stylesheet" href="../assets/site.css">
+<!--
+  Issue #1555. Quelle der Aussagen: docs/PP_XML_MAPPING.md und Hilfe "Portfolio Performance
+  importieren" (Produkt-Repo). Kein Vergleich mit dem fremden Programm, nur der eigene Import.
+-->
+<script src="../assets/kopf.js" defer></script>
+</head>
+<body>
+<a class="sprung" href="#inhalt">Zum Inhalt springen</a>
+
+<header class="kopf">
+  <div class="bahn kopf-innen">
+    <a class="marke-block" href="/" aria-label="Vermora – zur Startseite">
+      <span class="zeichen"><svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"
+     aria-hidden="true" focusable="false">
+  <path d="M12 3C7 3 3.6 6.6 4 11c.3 3.4 3 6 6.4 6"
+        stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+  <path d="M12 6.4c3.2 0 5.8 2.4 6 5.5.2 2.9-1.9 5.4-4.7 5.9"
+        stroke="currentColor" stroke-width="1.6" stroke-linecap="round" opacity=".72"/>
+  <path d="M12 9.6c1.5 0 2.7 1.1 2.8 2.5.1 1.5-1 2.7-2.4 2.9"
+        stroke="currentColor" stroke-width="1.6" stroke-linecap="round" opacity=".46"/>
+  <circle cx="12" cy="12" r="1.3" fill="currentColor"/>
+</svg></span>
+      <span class="marke">Vermora</span>
+    </a>
+    <nav aria-label="Hauptbereiche">
+      <details class="kopf-menue">
+        <summary>Menü</summary>
+        <ul>
+          <li><a href="/warum/">Warum</a></li>
+          <li><a href="/umfang/">Was drin ist</a></li>
+          <li><a href="/steuer/#selbst-erklaeren">Selbst erklären</a></li>
+          <li><a href="/steuer/#herkunft">Nachvollziehbarkeit</a></li>
+          <li><a href="/grenzen/">Grenzen</a></li>
+          <li><a href="/wo/">Wo es läuft</a></li>
+          <li><a href="/portfolio-performance-umzug/">Umzug aus Portfolio Performance</a></li>
+          <li><a href="/auslandsbroker-steuer-anlage-kap/">Auslandsbroker und Anlage KAP</a></li>
+          <li><a href="/hilfe/">Kontakt</a></li>
+        </ul>
+      </details>
+      <a href="/#start" class="kopf-download">Download</a>
+    </nav>
+  </div>
+</header>
+
+<main id="inhalt" tabindex="-1">
+
+  <section class="hero">
+    <div class="bahn">
+      <p class="dachzeile">Import</p>
+      <h1>Umzug aus Portfolio Performance</h1>
+      <p class="lead">
+        Vermora liest die XML-Datei aus Portfolio Performance ein: Wertpapiere, Depots und
+        Konten, Buchungen und Kurse. Was Sie über Jahre gepflegt haben, erfassen Sie nicht noch
+        einmal. Die Datei bleibt dabei auf Ihrer eigenen Hardware.
+      </p>
+    </div>
+  </section>
+
+  <section class="kap-leistung">
+    <div class="bahn">
+      <h2>Was übernommen wird</h2>
+      <div class="tabellen-rahmen" tabindex="0" role="group" aria-label="Tabelle der übernommenen Daten, seitlich scrollbar">
+      <table class="parameter">
+        <caption>Inhalt der XML-Datei und was daraus in Vermora entsteht</caption>
+        <thead>
+          <tr><th scope="col">In der Datei</th><th scope="col">In Vermora</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Wertpapiere</td><td>Stammdaten, abgeglichen über die ISIN. Papiere ohne ISIN, etwa Krypto, werden über Kürzel oder Name erkannt.</td></tr>
+          <tr><td>Depots und Konten</td><td>Depot mit verknüpftem Verrechnungskonto; Girokonten und Tagesgeldkonten bleiben eigene Konten.</td></tr>
+          <tr><td>Käufe und Verkäufe</td><td>Buchungen mit Gebühren und Steuern. Zu jedem Kauf entsteht ein eigener Kaufposten für die Verkaufsreihenfolge nach FIFO.</td></tr>
+          <tr><td>Ein- und Auslieferungen</td><td>Eigene Buchungstypen im Depot.</td></tr>
+          <tr><td>Dividenden und Zinsen</td><td>Erträge mit einbehaltener Steuer, am Papier beziehungsweise am Konto.</td></tr>
+          <tr><td>Gebühren, Steuern, Erstattungen</td><td>Getrennte Buchungstypen.</td></tr>
+          <tr><td>Optionsprämien</td><td>Als 0,01-Platzhalter geführte Stillhaltergeschäfte werden als Optionsposition mit Basiswert, Basispreis und Verfall angelegt.</td></tr>
+          <tr><td>Historische Kurse</td><td>Kursreihen je Wertpapier; vorhandene Kurse werden nicht überschrieben.</td></tr>
+        </tbody>
+      </table>
+      </div>
+
+      <h2 class="zwischen">Was nicht übernommen wird</h2>
+      <ul class="grenzliste">
+        <li><strong>Klassifizierungen und Taxonomien.</strong> Eigene Gliederungen legen Sie in
+        Vermora neu an.</li>
+        <li><strong>Sparpläne und Watchlisten.</strong> Auch sie richten Sie neu ein.</li>
+        <li><strong>Aktiensplits aus den Ereignissen der Datei.</strong> Bitte prüfen Sie nach
+        dem Import die Bestände der betroffenen Papiere.</li>
+        <li><strong>Angaben, die in der Datei nicht stehen,</strong> zum Beispiel ob Ihre Bank
+        ausländische Quellensteuer schon angerechnet hat. Das ergänzen Sie aus der
+        Steuerbescheinigung.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="kap-vertrauen">
+    <div class="bahn">
+      <h2>So läuft der Import ab</h2>
+      <ol class="schritte">
+        <li><span class="nr">01</span><strong>XML-Datei bereitlegen</strong> In Portfolio
+        Performance exportieren Sie Ihre Daten als XML-Datei.</li>
+        <li><span class="nr">02</span><strong>Vorschau ansehen</strong> Die Vorschau zeigt, wie
+        viele Wertpapiere, Konten und Buchungen entstehen würden. Sie speichert nichts.</li>
+        <li><span class="nr">03</span><strong>Importieren</strong> Erst mit dem zweiten Schritt
+        schreibt Vermora in Ihre Datenbank.</li>
+        <li><span class="nr">04</span><strong>Offene Einträge klären</strong> Was sich nicht
+        eindeutig zuordnen lässt, geht nicht verloren: Es steht als offener Eintrag bereit und
+        lässt sich von Hand ergänzen oder verwerfen.</li>
+      </ol>
+
+      <h2 class="zwischen">Häufige Fragen</h2>
+      <h3>Kann ich dieselbe Datei mehrmals einlesen?</h3>
+      <p class="fliess">
+        Ja. Buchungen werden an ihrer Kennung aus Portfolio Performance erkannt und beim zweiten
+        Mal übersprungen. Sie können also beide Programme eine Zeit lang nebeneinander führen und
+        den Stand nachziehen.
+      </p>
+      <h3>Was geschieht mit Buchungen, die ich in Vermora geändert habe?</h3>
+      <p class="fliess">
+        Von Hand bearbeitete Buchungen überspringt ein späterer Import und nennt sie im Ergebnis.
+      </p>
+      <h3>Kann ich den Import wieder zurücknehmen?</h3>
+      <p class="fliess">
+        Teilweise. Wer die Anwendung verwaltet, kann die aus der Datei importierten Buchungen und
+        Konten wieder löschen. Von Hand bearbeitete Buchungen und Konten mit eigenen Buchungen
+        bleiben stehen, ebenso Wertpapiere und Kurse.
+      </p>
+    </div>
+  </section>
+
+  <section class="kap-start">
+    <div class="bahn">
+      <h2>Was nach dem Umzug dazukommt</h2>
+      <p class="fliess">
+        Neben dem Depot führt Vermora auch Immobilien, Darlehen, Haushaltsbuch und Nachfolge in
+        derselben Übersicht und bereitet die Werte für die Steuererklärung auf, jeweils mit dem
+        Weg zurück zur einzelnen Buchung.
+      </p>
+      <p class="hero-wege">
+        <a class="knopf" href="../#start">Zum Download</a>
+      </p>
+    </div>
+  </section>
+
+  <div class="bahn">
+    <p class="fussnote">
+      Portfolio Performance ist ein eigenständiges Programm anderer Entwickler. Vermora steht in
+      keiner Verbindung dazu; der Name steht hier nur für das Importformat.
+    </p>
+  </div>
+</main>
+
+<footer class="fuss">
+  <div class="bahn">
+    <p class="marke-block">
+      <span class="zeichen"><svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"
+     aria-hidden="true" focusable="false">
+  <path d="M12 3C7 3 3.6 6.6 4 11c.3 3.4 3 6 6.4 6"
+        stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+  <path d="M12 6.4c3.2 0 5.8 2.4 6 5.5.2 2.9-1.9 5.4-4.7 5.9"
+        stroke="currentColor" stroke-width="1.6" stroke-linecap="round" opacity=".72"/>
+  <path d="M12 9.6c1.5 0 2.7 1.1 2.8 2.5.1 1.5-1 2.7-2.4 2.9"
+        stroke="currentColor" stroke-width="1.6" stroke-linecap="round" opacity=".46"/>
+  <circle cx="12" cy="12" r="1.3" fill="currentColor"/>
+</svg></span>
+      <span class="marke">Vermora</span>
+    </p>
+    <p class="fuss-leitbild">Ein Vermögen. Ein Wahrheitsort. Auf Ihrer eigenen Infrastruktur.</p>
+
+    <nav class="fuss-nav" aria-label="Themen">
+      <ul>
+        <li><a href="/anleitung/00-ueberblick/">Installationsanleitung</a></li>
+        <li><a href="https://github.com/chgerhard/vermora-releases" target="_blank" rel="noopener noreferrer">Vermora auf GitHub<span class="sr-hinweis"> (öffnet in neuem Fenster)</span></a></li>
+      </ul>
+    </nav>
+
+    <nav class="fuss-nav" aria-label="Rechtliches">
+      <ul>
+        <li><a href="/recht/impressum.html">Impressum</a></li>
+        <li><a href="/recht/datenschutz.html">Datenschutz</a></li>
+        <li><a href="/recht/nutzungsbedingungen.html">Nutzungsbedingungen</a></li>
+      </ul>
+    </nav>
+
+    <p class="hinweis">
+      Keine Anlageberatung, keine Anlagevermittlung, keine Finanzportfolioverwaltung, keine Hilfeleistung in Steuersachen, keine Rechtsdienstleistung. Die Steuer setzt allein das Finanzamt fest.
+    </p>
+  </div>
+</footer>
+</body>
+</html>

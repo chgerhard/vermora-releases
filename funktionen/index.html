@@ -1,0 +1,389 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self'; media-src 'self'; font-src 'self'; style-src 'self' 'unsafe-inline'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<title>Alle Funktionen im Überblick – Vermora</title>
+<link rel="canonical" href="https://vermora.de/funktionen/">
+<meta name="description" content="Alle Funktionen von Vermora, geordnet nach den Menüpunkten der Anwendung, kurz erklärt und ohne Bilder.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Vermora">
+<meta property="og:locale" content="de_DE">
+<meta property="og:image" content="https://vermora.de/assets/bildstrecke/01-gesamtwert.webp">
+<meta property="og:image:width" content="1440">
+<meta property="og:image:height" content="900">
+<meta property="og:image:alt" content="Vermora: Gesamtwert eines Beispielvermögens im Zeitverlauf (erfundene Beispieldaten)">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="og:title" content="Alle Funktionen im Überblick – Vermora">
+<meta property="og:description" content="Alle Funktionen von Vermora, geordnet nach den Menüpunkten der Anwendung, kurz erklärt und ohne Bilder.">
+<meta property="og:url" content="https://vermora.de/funktionen/">
+<link rel="stylesheet" href="../assets/tokens.css">
+<link rel="stylesheet" href="../assets/fonts.css">
+<link rel="stylesheet" href="../assets/site.css">
+<script src="../assets/kopf.js" defer></script>
+<!--
+  Issue #1615: Nachschlageverzeichnis nach den Menuepunkten der Anwendung (navigation.ts, Release-Tag).
+  Menuenamen woertlich, Text aus den Hilfetexten verdichtet, hoechstens 10 Saetze je Abschnitt.
+  Abgleich mit dem Menue: pruefen_funktionen.py (--ref <Tag>); data-menue = Routenname der Anwendung.
+-->
+</head>
+<body>
+<svg hidden width="0" height="0" aria-hidden="true">
+  <symbol id="sy-depot" viewBox="0 0 24 24"><path d="M3 21h18M6 21V11M12 21V4M18 21V14"/></symbol>
+  <symbol id="sy-haus" viewBox="0 0 24 24"><path d="M3 11L12 3l9 8M5 10v11h14V10M10 21v-6h4v6"/></symbol>
+  <symbol id="sy-optionen" viewBox="0 0 24 24"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9zM4 7.5l8 4.5 8-4.5M12 12v9"/></symbol>
+  <symbol id="sy-gesamt" viewBox="0 0 24 24"><path d="M12 3l9 5-9 5-9-5zM3 12l9 5 9-5M3 16l9 5 9-5"/></symbol>
+  <symbol id="sy-verlauf" viewBox="0 0 24 24"><path d="M3 3v18h18M7 12h3l2 3 3-2h3"/></symbol>
+  <symbol id="sy-verteilung" viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 0 9 9h-9zM15 3.5A9 9 0 0 1 20.5 9H15z"/></symbol>
+  <symbol id="sy-ertrag" viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM15 9a4 4 0 1 0 0 6M7.5 11h6M7.5 13h6"/></symbol>
+  <symbol id="sy-liquiditaet" viewBox="0 0 24 24"><path d="M3 7h16a2 2 0 0 1 2 2v10H5a2 2 0 0 1-2-2zM3 7l3-3h11M16 14h2"/></symbol>
+  <symbol id="sy-nachfolge" viewBox="0 0 24 24"><path d="M12 21v-9M12 12L6 8M12 12l6-4M4 5.5a2 2 0 1 0 4 0 2 2 0 1 0-4 0M16 5a2 2 0 1 0 4 0 2 2 0 1 0-4 0"/></symbol>
+  <symbol id="sy-dossier" viewBox="0 0 24 24"><path d="M6 3h9l4 4v14H6zM14 3v5h5M9 12h7M9 16h7"/></symbol>
+  <symbol id="sy-pdf" viewBox="0 0 24 24"><path d="M6 3h9l4 4v14H6zM14 3v5h5M9 17h6"/></symbol>
+  <symbol id="sy-csv" viewBox="0 0 24 24"><path d="M3 5h18v14H3zM3 10h18M9 5v14M15 5v14"/></symbol>
+  <symbol id="sy-modul" viewBox="0 0 24 24"><path d="M3 3h8v8H3zM13 3h8v8h-8zM3 13h8v8H3zM17 13v8M13 17h8"/></symbol>
+  <symbol id="sy-anbindung" viewBox="0 0 24 24"><path d="M9 15l6-6M8 11l-2 2a3.5 3.5 0 0 0 5 5l2-2M16 13l2-2a3.5 3.5 0 0 0-5-5l-2 2"/></symbol>
+  <symbol id="sy-vermittler" viewBox="0 0 24 24"><path d="M3 11a2 2 0 1 0 4 0 2 2 0 1 0-4 0M17 11a2 2 0 1 0 4 0 2 2 0 1 0-4 0M10 8h4v6h-4zM7 11h3M14 11h3"/></symbol>
+  <symbol id="sy-umzug" viewBox="0 0 24 24"><path d="M3 8l9-5 9 5v9l-9 5-9-5zM3 8l9 5 9-5M12 13v9"/></symbol>
+  <symbol id="sy-kurse" viewBox="0 0 24 24"><path d="M7 5v14M5 8h4v7H5zM17 3v14M15 6h4v8h-4z"/></symbol>
+  <symbol id="sy-waehrung" viewBox="0 0 24 24"><path d="M4 9h14l-3-3M20 15H6l3 3"/></symbol>
+  <symbol id="sy-unterkonto" viewBox="0 0 24 24"><path d="M3 6h18v12H3zM3 12h18M12 12v6"/></symbol>
+  <symbol id="sy-buch" viewBox="0 0 24 24"><path d="M5 4h12a2 2 0 0 1 2 2v14H7a2 2 0 0 1-2-2zM5 18a2 2 0 0 1 2-2h12M9 8h6"/></symbol>
+  <symbol id="sy-pruefung" viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM8 12l3 3 5-6"/></symbol>
+  <symbol id="sy-spalten" viewBox="0 0 24 24"><path d="M4 4h16v16H4zM9 4v16M15 4v16"/></symbol>
+  <symbol id="sy-format" viewBox="0 0 24 24"><path d="M4 6h16M4 12h10M4 18h13"/></symbol>
+  <symbol id="sy-kacheln" viewBox="0 0 24 24"><path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z"/></symbol>
+  <symbol id="sy-quoten" viewBox="0 0 24 24"><path d="M4 8h16M4 16h16M7 8a2 2 0 1 0 4 0 2 2 0 1 0-4 0M13 16a2 2 0 1 0 4 0 2 2 0 1 0-4 0"/></symbol>
+  <symbol id="sy-schwelle" viewBox="0 0 24 24"><path d="M6 17v-6a6 6 0 0 1 12 0v6l2 2H4zM10 21h4"/></symbol>
+  <symbol id="sy-sicherung" viewBox="0 0 24 24"><path d="M4 6c0-1.5 3.5-3 8-3s8 1.5 8 3-3.5 3-8 3-8-1.5-8-3zM4 6v12c0 1.5 3.5 3 8 3s8-1.5 8-3V6M4 12c0 1.5 3.5 3 8 3s8-1.5 8-3"/></symbol>
+  <symbol id="sy-darstellung" viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM12 3v18"/></symbol>
+  <symbol id="sy-export" viewBox="0 0 24 24"><path d="M12 3v12M8 11l4 4 4-4M4 20h16"/></symbol>
+  <symbol id="sy-rechner" viewBox="0 0 24 24"><path d="M3 4h18v12H3zM8 20h8M12 16v4"/></symbol>
+  <symbol id="sy-nas" viewBox="0 0 24 24"><path d="M3 5h18v6H3zM3 13h18v6H3zM7 8h.01M7 16h.01"/></symbol>
+  <symbol id="sy-server" viewBox="0 0 24 24"><path d="M7 18a4 4 0 0 1-.5-8A6 6 0 0 1 18 9a4.5 4.5 0 0 1 0 9z"/></symbol>
+</svg>
+<a class="sprung" href="#inhalt">Zum Inhalt springen</a>
+
+<header class="kopf">
+  <div class="bahn kopf-innen">
+    <a class="marke-block" href="/" aria-label="Vermora – zur Startseite">
+      <span class="zeichen"><svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"
+     aria-hidden="true" focusable="false">
+  <path d="M12 3C7 3 3.6 6.6 4 11c.3 3.4 3 6 6.4 6"
+        stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+  <path d="M12 6.4c3.2 0 5.8 2.4 6 5.5.2 2.9-1.9 5.4-4.7 5.9"
+        stroke="currentColor" stroke-width="1.6" stroke-linecap="round" opacity=".72"/>
+  <path d="M12 9.6c1.5 0 2.7 1.1 2.8 2.5.1 1.5-1 2.7-2.4 2.9"
+        stroke="currentColor" stroke-width="1.6" stroke-linecap="round" opacity=".46"/>
+  <circle cx="12" cy="12" r="1.3" fill="currentColor"/>
+</svg></span>
+      <span class="marke">Vermora</span>
+    </a>
+    <nav aria-label="Hauptbereiche">
+      <details class="kopf-menue">
+        <summary>Menü</summary>
+        <ul>
+          <li><a href="/warum/">Warum</a></li>
+          <li><a href="/umfang/">Was drin ist</a></li>
+          <li><a href="/steuer/#selbst-erklaeren">Selbst erklären</a></li>
+          <li><a href="/steuer/#herkunft">Nachvollziehbarkeit</a></li>
+          <li><a href="/grenzen/">Grenzen</a></li>
+          <li><a href="/wo/">Wo es läuft</a></li>
+          <li><a href="/portfolio-performance-umzug/">Umzug aus Portfolio Performance</a></li>
+          <li><a href="/auslandsbroker-steuer-anlage-kap/">Auslandsbroker und Anlage KAP</a></li>
+          <li><a href="/hilfe/">Kontakt</a></li>
+        </ul>
+      </details>
+      <a href="/#start" class="kopf-download">Download</a>
+    </nav>
+  </div>
+</header>
+
+<main id="inhalt" tabindex="-1" class="unterseite funktionen">
+
+  <section id="funktionen" class="kap-leistung">
+    <div class="bahn">
+      <p class="dachzeile">Zum Nachschlagen</p>
+      <h1>Alle Funktionen im Überblick</h1>
+      <p class="fliess">
+        Jeder Menüpunkt der Anwendung in ein bis zwei Sätzen, in der Reihenfolge des Menüs.
+        Nach Themen erzählt, steht dasselbe unter <a href="../umfang/">Was drin ist</a>.
+      </p>
+      <p class="stand">Stand: Vermora 6.11.0</p>
+
+      <nav aria-label="Inhalt">
+        <ul class="verz-inhalt">
+          <li><a href="#dashboard">Dashboard</a></li>
+          <li><a href="#portfolio">Portfolio</a></li>
+          <li><a href="#ertraege-cashflow">Erträge und Cashflow</a></li>
+          <li><a href="#steuer">Steuer</a></li>
+          <li><a href="#vermoegen">Vermögen</a></li>
+          <li><a href="#haushalt">Haushalt</a></li>
+          <li><a href="#planung">Planung</a></li>
+          <li><a href="#auswertungen">Auswertungen</a></li>
+          <li><a href="#markt">Markt</a></li>
+          <li><a href="#einstellungen">Einstellungen</a></li>
+          <li><a href="#system">System</a></li>
+          <li><a href="#hilfe">Hilfe</a></li>
+        </ul>
+      </nav>
+
+      <section id="dashboard">
+        <h2 class="zwischen">Dashboard</h2>
+        <dl>
+          <dt data-menue="dashboard">Dashboard</dt>
+          <dd>Gesamtwert, Wert zu Periodenbeginn und Gewinn oder Verlust im gewählten Zeitraum, darunter die Wertkurve, die Verteilung, eine Positions-Tabelle und eine Kachel mit den nächsten Fristen.</dd>
+          <dt data-menue="performance">Performance</dt>
+          <dd>Zeitgewichtete Rendite, interner Zinsfuß, größter Rückgang und weitere Kennzahlen, berechnet aus den täglichen Momentaufnahmen.</dd>
+          <dt data-menue="snapshots">Snapshots</dt>
+          <dd>Die täglichen Momentaufnahmen des Gesamtwerts, auf denen Wertkurve und Performance beruhen.</dd>
+        </dl>
+      </section>
+      <section id="portfolio">
+        <h2 class="zwischen">Portfolio</h2>
+        <dl>
+          <dt data-menue="accounts">Depots &amp; Konten</dt>
+          <dd>Alle Depots und Geldkonten, je Konto mit Stand, letztem Buchungsdatum und Zahl der Buchungen, wahlweise als Tabelle oder als Karten.</dd>
+          <dt data-menue="transactions">Buchungen</dt>
+          <dd>Alle Vorgänge wie Käufe, Verkäufe, Dividenden, Zinsen und Gebühren, filterbar, von Hand zu erfassen oder per Import.</dd>
+          <dt data-menue="belege">Belege</dt>
+          <dd>Ablage für Nachweise wie Steuerbescheinigungen, Abrechnungen oder Fotos von Quittungen, mit dem Datum, bis zu dem sie aufbewahrt werden. Das Programm rechnet damit nichts.</dd>
+          <dt data-menue="securities">Wertpapiere</dt>
+          <dd>Stammdaten aller Aktien, ETFs, Fonds und Anleihen, mit Suche per ISIN oder Kürzel. Ein Papier wird einmal angelegt und kann in mehreren Depots gehalten werden.</dd>
+          <dt data-menue="corporate-actions">Kapitalmaßnahmen</dt>
+          <dd>Splits und Reverse-Splits, Verschmelzungen, Umtausch und Abspaltungen, auf Wunsch mit Barausgleich.</dd>
+          <dt data-menue="import-hub">Daten importieren</dt>
+          <dd>Der zentrale Einstieg für Importe aus Portfolio Performance (XML), Broker-CSV und Bankbeleg-PDF.</dd>
+          <dt data-menue="strategy">Strategie-Cockpit</dt>
+          <dd>Sie legen Ziel-Gewichte je Knoten einer Taxonomie fest, Vermora stellt sie dem Ist-Stand gegenüber.</dd>
+          <dt data-menue="taxonomies">Taxonomien</dt>
+          <dd>Eigene Einteilungen des Depots als Baum aus Kategorien, etwa nach Anlageklassen, Regionen oder Branchen.</dd>
+        </dl>
+      </section>
+      <section id="ertraege-cashflow">
+        <h2 class="zwischen">Erträge und Cashflow</h2>
+        <dl>
+          <dt data-menue="dividenden">Dividenden &amp; Erträge</dt>
+          <dd>Vier Ansichten auf Ihre Erträge: pro Position, pro Monat, Wachstum und Simulator.</dd>
+          <dt data-menue="kontozinsen">Kontozinsen</dt>
+          <dd>Giro-, Verrechnungs- und Tagesgeldkonten mit Zinssatz, Gutschrift-Rhythmus, letzter Zinsbuchung und voraussichtlich nächster Gutschrift.</dd>
+          <dt data-menue="nav-rechner">NAV-Erosion-/Covered-Call-Rechner</dt>
+          <dd>Rechnet mit Ihren Annahmen durch, wie sich Ausschüttung und Anteilswert eines Fonds mit hohem Optionsertrag entwickeln.</dd>
+          <dt data-menue="entnahmeplan">Entnahmeplan</dt>
+          <dd>Rechnet mit Ihren Annahmen durch, wie lange ein Depot bei regelmäßigen Entnahmen reicht. Es wird nichts gespeichert.</dd>
+          <dt data-menue="cashflow">Cashflow</dt>
+          <dd>Geplante Einnahmen und Ausgaben (Soll) neben den tatsächlich gebuchten Beträgen (Ist), dazu Kategorien und Kontoabgleich.</dd>
+          <dt data-menue="options">Options-Positionen</dt>
+          <dd>Stillhalter-Positionen wie Cash-Secured Puts und Covered Calls mit Strike, Verfall, Restlaufzeit und Prämie. Sichtbar, wenn der Bereich eingeschaltet ist.</dd>
+        </dl>
+      </section>
+      <section id="steuer">
+        <h2 class="zwischen">Steuer</h2>
+        <p class="fliess">Die Steueraufbereitung für Privatpersonen: Vermora stellt die Werte zusammen, die Erklärung geben Sie selbst ab.</p>
+        <section id="steuer-ertraege">
+          <h3>Erträge &amp; Veräußerungen</h3>
+          <dl>
+            <dt data-menue="realized-gains">Gewinne &amp; Verluste</dt>
+            <dd>Realisierte Gewinne und Verluste aus Verkäufen nach FIFO sowie steuerlich relevante Ausschüttungen eines Steuerjahres.</dd>
+            <dt data-menue="vorabpauschale">Vorabpauschale</dt>
+            <dd>Die Vorabpauschale nach § 18 InvStG für thesaurierende und teilausschüttende Fonds, mit Hinweis auf Positionen ohne Eintrag.</dd>
+            <dt data-menue="alt-anteile">Alt-Anteile</dt>
+            <dd>Fondsanteile aus der Zeit vor 2018 mit dem fiktiven Wert zum 31.12.2017 nach der Sonderregel des § 56 InvStG.</dd>
+            <dt data-menue="wertpapierleihe">Wertpapierleihe</dt>
+            <dd>Ein Register der Leihvorgänge, bei denen ein Broker Aktien aus Ihrem Depot verleiht, samt Vergütung.</dd>
+            <dt data-menue="steuer-pvg">Private Veräußerungsgeschäfte</dt>
+            <dd>Kryptowährungen, unverzinsliche Fremdwährungskonten und Grundstücksverkäufe nach § 23 EStG in einer gemeinsamen Zusammenstellung.</dd>
+            <dt data-menue="steuer-spb-uebersicht">Einkünfte &amp; Sparer-Pauschbetrag</dt>
+            <dd>Wie weit der Sparerpauschbetrag durch die erfassten Kapitalerträge ausgeschöpft ist, dazu die Freistellungsaufträge je Depot und der Anrechnungshöchstbetrag für ausländische Quellensteuer.</dd>
+            <dt data-menue="steuer-spb-verteilung">Sparer-Pauschbetrag verteilen</dt>
+            <dd>Zeigt die Wirkung einer von Ihnen eingegebenen Verteilung des Sparerpauschbetrags auf Depots mit inländischem Steuerabzug.</dd>
+          </dl>
+        </section>
+        <section id="steuer-planung">
+          <h3>Planung</h3>
+          <dl>
+            <dt data-menue="tax-simulation">Steuer-Simulation</dt>
+            <dd>Zeigt für einen angenommenen Verkauf Erlös, Anschaffungskosten und Steuerwirkung, bevor etwas gebucht wird.</dd>
+            <dt data-menue="steuer-ruecklage">Steuer-Rücklage</dt>
+            <dd>Zeigt rechnerisch, wie viel Abgeltungsteuer auf die erfassten Kapitalerträge anzusetzen wäre, abzüglich bereits einbehaltener Steuer und anrechenbarer Quellensteuer.</dd>
+          </dl>
+        </section>
+        <section id="steuer-abzuege">
+          <h3>Abzüge</h3>
+          <dl>
+            <dt data-menue="steuer-haushaltsnahe">Haushaltsnahe Aufwendungen</dt>
+            <dd>Minijobber, haushaltsnahe Dienstleistungen, Pflege und Handwerker eines Zahlungsjahres, je Kategorie mit Einzelposten und Summen.</dd>
+            <dt data-menue="steuer-spenden">Spenden</dt>
+            <dd>Ihre Zuwendungen als Privatperson, je Zweck-Gruppe mit Summen, als Arbeitsgrundlage für die Steuererklärung.</dd>
+            <dt data-menue="steuer-krankheitskosten">Krankheitskosten</dt>
+            <dd>Führt zum Reiter Steuer-Aufstellung der Arztrechnungen, der die Krankheitskosten eines Jahres zusammenstellt.</dd>
+          </dl>
+        </section>
+        <section id="steuer-grundlagen">
+          <h3>Grundlagen &amp; Verfahren</h3>
+          <dl>
+            <dt data-menue="steuer-angaben">Steuerliche Angaben</dt>
+            <dd>Je Person Kirchensteuersatz, Grenzsteuersatz, Sparerpauschbetrag und NV-Bescheinigung je Steuerjahr, dazu Ehe-Jahre und Bundesland-Historie.</dd>
+            <dt data-menue="steuer-kontenbehandlung">Steuerliche Kontenbehandlung</dt>
+            <dd>Je Fremdwährungskonto halten Sie fest, ob und ab wann es verzinslich ist, denn davon hängt die steuerliche Behandlung der Währungsgewinne ab.</dd>
+            <dt data-menue="steuer-eingangsgroessen">Steuerliche Eingangsgrößen</dt>
+            <dd>Zeigt auf einen Blick, ob die fünf Werte gepflegt sind, aus denen die steuerlichen Auswertungen entstehen.</dd>
+            <dt data-menue="steuer-jahreskonstanten">Steuer-Referenzdaten</dt>
+            <dd>Jahresabhängige Rechtsgrößen in drei Reitern: Jahreskonstanten, Vervielfältiger nach § 14 BewG und DBA-Quellensteuer. Lesen können alle, pflegen nur die Verwaltung.</dd>
+            <dt data-menue="steuer-jahresstatus">Steuerjahre</dt>
+            <dd>Je Steuerjahr, wann die Erklärung abgegeben wurde, wann der Bescheid kam, ob er unter Vorbehalt steht und ob ein Einspruch offen ist.</dd>
+          </dl>
+        </section>
+      </section>
+      <section id="vermoegen">
+        <h2 class="zwischen">Vermögen</h2>
+        <dl>
+          <dt data-menue="immobilien">Immobilien</dt>
+          <dd>Objekte wie Wohnungen, Häuser und Grundstücke, deren Wert sich aus Kaufpreis, Wert-Ereignissen und Abschreibung ergibt, mit Restschuld und Beitrag zum Vermögen.</dd>
+          <dt data-menue="sachwerte">Sachwerte</dt>
+          <dd>Bewegliche Wertgegenstände wie Fahrzeug, Kunst, Gold oder Uhr, die im Gesamtvermögen als eigener Bestandteil zählen.</dd>
+          <dt data-menue="versicherungen">Versicherungen</dt>
+          <dd>Lebens- und Rentenversicherungen, deren Werte Sie aus der Mitteilung des Versicherers eintragen. Das Programm bewertet den Vertrag nicht.</dd>
+          <dt data-menue="forderungen">Forderungen an Dritte</dt>
+          <dd>Darlehen, die Sie privat an eine Person oder Firma gegeben haben. Vermora bewertet weder Schuldner noch Ausfall.</dd>
+          <dt data-menue="arztrechnungen">Arztrechnungen</dt>
+          <dd>Rechnungen von Ärzten, Apotheken und anderen Leistungserbringern mit dem, was Beihilfe oder Krankenversicherung erstatten, und dem, was noch offen ist.</dd>
+        </dl>
+      </section>
+      <section id="haushalt">
+        <h2 class="zwischen">Haushalt</h2>
+        <dl>
+          <dt data-menue="vertraege">Verträge</dt>
+          <dd>Laufende Haushaltsverträge wie Mobilfunk, Strom oder Internet. Aus Vertragsende und Kündigungsfrist wird der späteste Kündigungstermin berechnet.</dd>
+          <dt data-menue="verbrauch">Zähler &amp; Verbrauch</dt>
+          <dd>Zählerstände für Strom, Gas, Wasser und Wärme, daraus Verbrauch und Kosten je Tag, Woche und Monat und eine Hochrechnung bis zum Ende des Abrechnungszeitraums.</dd>
+          <dt data-menue="wartungstermine">Wartung &amp; Prüftermine</dt>
+          <dd>Wiederkehrende oder einmalige Termine wie Heizungswartung oder Rauchmelder, mit der nächsten Fälligkeit nach Ihrem Turnus.</dd>
+          <dt data-menue="aufgaben">Aufgaben &amp; Fristen</dt>
+          <dd>Berechnete und selbst angelegte Fristen und Aufgaben an einer Stelle. Eine Frist ist eine Berechnung, keine Rechtsauskunft.</dd>
+          <dt data-menue="events">Ereigniskalender</dt>
+          <dd>Eigene Termine wie Zinssitzungen, Earnings-Termine oder Optionsverfälle, dazu Termine aus dem Programm.</dd>
+        </dl>
+      </section>
+      <section id="planung">
+        <h2 class="zwischen">Planung</h2>
+        <dl>
+          <dt data-menue="familie">Familie</dt>
+          <dd>Die Personen Ihres Haushalts und ihre Beziehungen, Ausgangspunkt für Nachlassplaner, Eigentumsanteile und Steuerwerte je Person.</dd>
+          <dt data-menue="eigentum">Eigentum</dt>
+          <dd>Wem Konten, Depots und Immobilien wirtschaftlich und rechtlich gehören. Die wirtschaftliche Quote bestimmt, wem Erträge zugerechnet werden.</dd>
+          <dt data-menue="nachlassplaner">Nachlassplaner</dt>
+          <dd>Unterstützt die Vorbereitung von Erbfolge und Schenkungen. Alle Berechnungen sind indikativ und keine steuerliche oder rechtliche Beratung.</dd>
+          <dt data-menue="estate-bestand">Nachlass-Bestand</dt>
+          <dd>Alle Konten, Wertpapiere, Immobilien und Darlehen zu einem frei wählbaren Stichtag, mit Liquiditäts- und Risikoklasse. Eine reine Anzeige.</dd>
+          <dt data-menue="nutzungsrechte">Nutzungsrechte</dt>
+          <dd>Nießbrauch und Wohnrecht, deren Kapitalwert Vermora aus Ihren Angaben rechnet.</dd>
+        </dl>
+      </section>
+      <section id="auswertungen">
+        <h2 class="zwischen">Auswertungen</h2>
+        <dl>
+          <dt data-menue="positionen">Positionen</dt>
+          <dd>Alle Bestände als Tabelle, dieselbe wie auf dem Dashboard, nur auf der ganzen Seite.</dd>
+          <dt data-menue="auswertung">Auswertung</dt>
+          <dd>Die Verteilung des Depotwerts nach einer eigenen Taxonomie und als Look-Through, bei dem ETFs in ihre Bestandteile aufgelöst werden.</dd>
+          <dt data-menue="kauf-simulation">Kauf-Simulation</dt>
+          <dd>Rechnet durch, wie der Bestand bei Kauf eines Wertpapiers in einer Menge aussähe. Nichts wird gebucht oder bewertet.</dd>
+          <dt data-menue="wertpapier-performance">Wertpapier-Performance</dt>
+          <dd>Je Wertpapier Rendite, Schwankung, Ergebnis und Qualität der Kursdaten im gewählten Zeitraum.</dd>
+          <dt data-menue="trades">Trades-Auswertung</dt>
+          <dd>Abgeschlossene Käufe und Verkäufe aus Sicht des Investors, nicht des Finanzamts.</dd>
+          <dt data-menue="anbieter-chat">Chat mit Ihrem Anbieter</dt>
+          <dd>Verbindet mit dem KI-Anbieter, den Sie selbst eingetragen haben. Vermora ist nur die Schnittstelle, gibt keinen Text vor und bewertet die Antwort nicht.</dd>
+          <dt data-menue="risiko">Klumpenrisiko</dt>
+          <dd>Zeigt die Anteile je Währung und weitere Konzentrationen als Kennzahl. Die Schwellen für die Ampel setzen Sie selbst.</dd>
+        </dl>
+      </section>
+      <section id="markt">
+        <h2 class="zwischen">Markt</h2>
+        <dl>
+          <dt data-menue="watchlist">Watchlist</dt>
+          <dd>Ihre Beobachtungsliste für Wertpapiere, die Sie noch nicht besitzen, optional mit Zielkurs und Notiz.</dd>
+          <dt data-menue="boersenkurse">Börsenkurse</dt>
+          <dd>Alle gespeicherten Schlusskurse mit Quelle und Qualitätsstatus, filterbar nach Wertpapier und Zeitraum.</dd>
+          <dt data-menue="wechselkurse">Wechselkurse</dt>
+          <dd>Historische Wechselkurse gegenüber dem Euro aus EZB und Bundesbank oder aus Ihrer eigenen Eingabe.</dd>
+        </dl>
+      </section>
+      <section id="einstellungen">
+        <h2 class="zwischen">Einstellungen</h2>
+        <dl>
+          <dt data-menue="settings">Meine Einstellungen</dt>
+          <dd>Alles, was nur das eigene Profil betrifft, etwa Anzeigename, Farbe und Zeitzone.</dd>
+          <dt data-menue="settings-retention">Aufbewahrungsfristen</dt>
+          <dd>Jedes Profil pflegt seine eigenen Fristen je Objekttyp in Jahren, mit Rechtsgrundlage. Eine Liste zeigt die Objekte, deren Frist abgelaufen ist, mit Link zur Pflegemaske. Vermora löscht nach Fristablauf nichts selbst, die Entscheidung treffen Sie.</dd>
+          <dt data-menue="settings-global">Globale Einstellungen</dt>
+          <dd>Werte, die für alle Profile gelten. Ansehen darf sie jeder, ändern nur die Verwaltung.</dd>
+        </dl>
+      </section>
+      <section id="system">
+        <h2 class="zwischen">System</h2>
+        <dl>
+          <dt data-menue="health">System-Status</dt>
+          <dd>Der Zustand der Anwendung, im Reiter Backup auch die Betriebsnachweise für die Verwaltung.</dd>
+          <dt data-menue="werkzeuge">Werkzeuge</dt>
+          <dd>Wartungs- und Neuberechnungsaktionen an einem Ort, durchsuchbar und nach Gefahrenstufe gekennzeichnet, für die Verwaltung.</dd>
+          <dt data-menue="data-quality">Datenqualität</dt>
+          <dd>Durchsucht die Daten nach Struktur-, Verknüpfungs- und Wertfehlern. Die Prüfung selbst verändert nichts.</dd>
+          <dt data-menue="erweiterungen">Erweiterungen</dt>
+          <dd>Eigene Erweiterungen, die Sie in Ihrer Instanz installiert haben, für die Verwaltung.</dd>
+          <dt data-menue="changelog">Versionshinweise</dt>
+          <dd>Die vollständige Versionshistorie der Anwendung.</dd>
+        </dl>
+      </section>
+      <section id="hilfe">
+        <h2 class="zwischen">Hilfe</h2>
+        <p class="fliess">Die Hilfe steckt in der Anwendung selbst und gliedert sich in Bedienung, Fachliches, Technik und Installation.</p>
+      </section>
+    </div>
+  </section>
+
+</main>
+
+<footer class="fuss">
+  <div class="bahn">
+    <p class="marke-block">
+      <span class="zeichen"><svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"
+     aria-hidden="true" focusable="false">
+  <path d="M12 3C7 3 3.6 6.6 4 11c.3 3.4 3 6 6.4 6"
+        stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+  <path d="M12 6.4c3.2 0 5.8 2.4 6 5.5.2 2.9-1.9 5.4-4.7 5.9"
+        stroke="currentColor" stroke-width="1.6" stroke-linecap="round" opacity=".72"/>
+  <path d="M12 9.6c1.5 0 2.7 1.1 2.8 2.5.1 1.5-1 2.7-2.4 2.9"
+        stroke="currentColor" stroke-width="1.6" stroke-linecap="round" opacity=".46"/>
+  <circle cx="12" cy="12" r="1.3" fill="currentColor"/>
+</svg></span>
+      <span class="marke">Vermora</span>
+    </p>
+    <p class="fuss-leitbild">Ein Vermögen. Ein Wahrheitsort. Auf Ihrer eigenen Infrastruktur.</p>
+
+    <nav class="fuss-nav" aria-label="Themen">
+      <ul>
+        <li><a href="/anleitung/00-ueberblick/">Installationsanleitung</a></li>
+        <li><a href="https://github.com/chgerhard/vermora-releases" target="_blank" rel="noopener noreferrer">Vermora auf GitHub<span class="sr-hinweis"> (öffnet in neuem Fenster)</span></a></li>
+      </ul>
+    </nav>
+
+    <nav class="fuss-nav" aria-label="Rechtliches">
+      <ul>
+        <li><a href="/recht/impressum.html">Impressum</a></li>
+        <li><a href="/recht/datenschutz.html">Datenschutz</a></li>
+        <li><a href="/recht/nutzungsbedingungen.html">Nutzungsbedingungen</a></li>
+      </ul>
+    </nav>
+
+    <p class="hinweis">
+      Keine Anlageberatung, keine Anlagevermittlung, keine Finanzportfolioverwaltung, keine Hilfeleistung in Steuersachen, keine Rechtsdienstleistung. Die Steuer setzt allein das Finanzamt fest.
+    </p>
+  </div>
+</footer>
+</body>
+</html>

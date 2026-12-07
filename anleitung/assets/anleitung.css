@@ -1,0 +1,58 @@
+/* Issue #1580: Theme-Korrekturen der Web-Bauvariante der Anleitung (mkdocs.web.yml, custom_dir).
+   Nur tokens (--vm-*), keine Hexwerte, keine fremden URLs. Laedt als letztes Stylesheet.
+   Bezug: WCAG 2.4.7 (Fokus sichtbar), 1.4.11 (Kontrast Bedienelemente). */
+
+/* Gate 34: geschlossene Schublade (Telefon) liegt ausserhalb des Viewports, war aber sichtbar/fokussierbar.
+   Ergaenzt das inert aus tastatur.js (#1284). Beim Oeffnen sofort sichtbar (Fokus folgt direkt),
+   beim Schliessen erst nach dem Wegschieben ausblenden. */
+@media screen and (max-width: 76.234375em) {
+  .md-sidebar--primary {
+    visibility: hidden;
+    transition: transform .25s cubic-bezier(.4, 0, .2, 1), box-shadow .25s, visibility 0s .25s;
+  }
+  [data-md-toggle=drawer]:checked ~ .md-container .md-sidebar--primary {
+    visibility: visible;
+    transition: transform .25s cubic-bezier(.4, 0, .2, 1), box-shadow .25s, visibility 0s;
+  }
+}
+
+/* Gate 56: Die Navigationstitel sind sticky INNERHALB des Seitenleisten-Scrollbereichs (eigener
+   Scrollcontainer). Ein Versatz um die Kopfhoehe (2.4rem) risse dort eine Luecke auf, daher static. */
+@media (min-width: 76.25em) {
+  .md-nav--primary .md-nav__title {
+    position: static;
+  }
+}
+@media (min-width: 60em) {
+  .md-nav--secondary .md-nav__title {
+    position: static;
+  }
+}
+
+/* Gate 26a: Fusszeilen-Links: Fokusring in Schriftfarbe des Fonds (Material: Akzent auf Fond ~1.35:1),
+   und kein Abdunkeln (opacity) bei Fokus. */
+.md-footer__link,
+.md-footer .md-copyright a {
+  outline-color: var(--vm-fond-ink);
+}
+.md-footer__link:focus-visible,
+.md-footer .md-copyright a:focus-visible {
+  opacity: 1;
+}
+
+/* Gate 26a: Kopfzeilen-Suchfeld: Material blendet den Fokusring des Eingabefelds aus. Sichtbarer Ring
+   am Feld, am umgebenden Formular und an der Trefferliste, innen gezeichnet. Alle drei liegen auf
+   --vm-card (marke.css): --vm-interaktiv haelt dort hell 8.6:1 und dunkel 8.0:1 (Fond-Rollen
+   nur je in einem Modus >= 3:1, WCAG 1.4.11). */
+.md-search__input:focus-visible,
+.md-search__form:focus-within,
+.md-search__scrollwrap:focus-visible,
+.md-search__output:focus-within {
+  outline: 2px solid var(--vm-interaktiv);
+  outline-offset: -2px;
+}
+
+/* Reflex 75: Code in Tabellen/Hinweisboxen nicht unter 12px (Tabelle .64rem bzw. Box .8rem x Code .85em = 10.88px). */
+.md-typeset :is(table:not([class]), .admonition, details) code {
+  font-size: max(.85em, 12px);
+}
